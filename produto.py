@@ -1,5 +1,5 @@
 class Produto:
-    def __init__(self, codigo, nome, quantidade, preco, tipo):
+    def __init__(self, codigo = None, nome = None, quantidade = 0, preco = 0, tipo = None):
         self.codigo = codigo
         self.nome = nome
         self.quantidade = quantidade
@@ -23,3 +23,12 @@ class Produto:
             return "Repor"
         else:
             return "ok"
+
+    def entrada(self, qtd):
+        self.quantidade = (self.quantidade + qtd)
+
+    def saida(self, qtd):
+        if qtd <= self.quantidade:
+            self.quantidade = ( self.quantidade - qtd)
+            return True
+        return False
