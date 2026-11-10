@@ -62,3 +62,28 @@ class Usuario:
                     lista.append(permissao)
 
         return lista
+    
+    # Troca a senha somente se a senha atual estiver correta
+    def trocar_senha(self, atual, nova):
+        # Confere se a senha atual está correta
+        if self.conferir_senha(atual):
+            # Gera um novo sal para a nova senha
+            self._sal = secrets.token_hex(8)
+
+            # Guarda somente o resumo da nova senha
+            self._senha_hash = self._resumir(nova)
+
+            return True
+
+        return False
+
+    # Retorna os dados do usuário em formato de dicionário
+    def para_dicionario(self):
+        return {
+            "matricula": self.matricula,
+            "nome": self.nome,
+            "papeis": self.papeis,
+            "permissoes": self.permissoes(),
+            "supervisor": self.supervisor,
+            "situacao": self.situacao
+        }
