@@ -34,3 +34,31 @@ class Usuario:
     # True se a pessoa tem esse papel
     def tem_papel(self, papel):
         return papel in self.papeis
+
+    # Verifica se a pessoa possui determinada permissão
+    def pode(self, permissao):
+        # Usuários que não estão ativos não podem fazer nada
+        if self.situacao != "ativo":
+            return False
+
+        # Percorre todos os papéis da pessoa
+        for papel in self.papeis:
+            # Verifica as permissões daquele papel
+            if permissao in PERMISSOES[papel]:
+                return True
+
+        return False
+
+    # Retorna todas as permissões da pessoa, sem repetir
+    def permissoes(self):
+        lista = []
+
+        # Percorre todos os papéis da pessoa
+        for papel in self.papeis:
+            # Percorre as permissões de cada papel
+            for permissao in PERMISSOES[papel]:
+                # Adiciona somente se ainda não estiver na lista
+                if permissao not in lista:
+                    lista.append(permissao)
+
+        return lista
