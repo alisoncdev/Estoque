@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"matricula\": \"1002\",\r
+
+    \    \"senha\": \"senai123\"\r
+
+    }"
+order: 3000

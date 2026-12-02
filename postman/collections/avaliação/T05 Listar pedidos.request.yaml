@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/pedidos"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: 8af304669d36bd0e921ef358de948d62
+order: 5870
