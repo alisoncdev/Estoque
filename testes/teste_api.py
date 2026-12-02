@@ -36,7 +36,7 @@ r = api.post(
     json={"quantidade": 5},
     headers=carla
 )
-print("Carla dá entrada:", r.status_code, r.json()["quantidade"])
+print("Carla dá entrada:", r.status_code, r.json())
 
 r = api.post(
     "/produtos/P003/saida",
